@@ -9,19 +9,22 @@
 <meta property="og:image" content="https://dindindu.github.io/wedding/photos/p36.jpg">
 <meta property="og:url" content="https://dindindu.github.io/wedding/">
 <meta property="og:type" content="website">
-<meta name="claude:search" content="제주 초록빛 바탕에 필름 사진 감성을 담은 모바일 청첩장 페이지입니다. 열면 필름이 촤르륵 내려가는 인트로와 잔잔한 배경음악, 필름 스트립 표지, 사계절 인사말, 예식 달력과 디데이, 넘겨 보는 필름 갤러리, 오시는 길을 담았습니다. 모바일 웨딩 초대장, 필름 청첩장이라고도 합니다.">
+<meta name="claude:search" content="제주 초원과 삼나무 숲 사진을 배경으로 필름 사진 감성을 담은 모바일 청첩장 페이지입니다. 열면 필름이 촤르륵 내려가는 인트로와 잔잔한 배경음악, 필름 스트립 표지, 사계절 인사말, 예식 달력과 디데이, 넘겨 보는 필름 갤러리, 오시는 길, 마음 전하실 곳을 담았습니다. 모바일 웨딩 초대장, 필름 청첩장이라고도 합니다.">
 <meta name="robots" content="noindex,nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
 <link href="https://hangeul.pstatic.net/hangeul_static/css/maru-buri.css" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#25432f;--film:#14241a;--ink:#f6f1e2;--soft:#c2ceb0;--gold:#f2b866;--line:#3a5b43;--card:#2c4e37;--rose:#f59a62;
+:root{color-scheme:dark;--bg:#1d3324;--film:#14241a;--ink:#f6f1e2;--soft:#d3dcc4;--gold:#f2b866;--line:#ffffff24;--card:#10201666;--rose:#f59a62;
   --sans:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;--ser:"MaruBuri","Nanum Myeongjo",serif;--en:"Cormorant Garamond","Times New Roman",serif}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;touch-action:pan-x pan-y;-webkit-text-size-adjust:100%}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.8 var(--sans);letter-spacing:-.01em;overflow-x:clip}
+html{background:var(--bg)}
+.bgfix{position:fixed;inset:-3%;z-index:-1;background:url(photos/bg.jpg) center 62%/cover}
+.bgfix::after{content:"";position:absolute;inset:0;background:linear-gradient(#14241a80,#14241aa6 50%,#14241ac4)}
+body{margin:0;background:transparent;color:var(--ink);font:15px/1.8 var(--sans);letter-spacing:-.01em;overflow-x:clip}
 body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.08;z-index:5;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 main{max-width:480px;margin:0 auto}
 img{display:block;max-width:100%;-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}
@@ -29,7 +32,7 @@ h2{font:400 21px/1.3 var(--ser);margin:0 0 6px;text-align:center;letter-spacing:
 .eyebrow{font:italic 400 22px/1 var(--en);color:var(--gold);text-align:center;margin:0 0 14px;letter-spacing:.02em}
 .sub{color:var(--soft);text-align:center;margin:0 0 28px;font-size:14px}
 section{padding:64px 24px;text-align:center;border-top:1px solid var(--line)}
-button,.btn{font:500 14px var(--sans);min-height:44px;padding:0 16px;border-radius:22px;border:1px solid #5f8468;background:transparent;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+button,.btn{font:500 14px var(--sans);min-height:44px;padding:0 16px;border-radius:22px;border:1px solid #ffffff66;background:#10201640;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
 button:focus-visible,.btn:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 
 /* film strip cover */
@@ -115,7 +118,7 @@ footer p{font:italic 400 36px var(--en);color:var(--gold);margin:-44px 0 0;posit
 .toast.on{opacity:1}
 
 /* opening intro */
-#intro{position:fixed;inset:0;z-index:4;background:var(--bg);overflow:hidden;transition:opacity .9s ease}
+#intro{position:fixed;inset:0;z-index:4;background:var(--film);overflow:hidden;transition:opacity .9s ease}
 #intro.out{opacity:0;pointer-events:none}
 .reel2{position:absolute;top:0;bottom:0;left:50%;width:min(88vw,430px);transform:translateX(-50%);background:var(--film);padding:0 24px;overflow:hidden;box-shadow:0 0 40px #0006}
 .reel2::before,.reel2::after{content:"";position:absolute;top:0;bottom:0;width:12px;z-index:2;background:repeating-linear-gradient(to bottom,transparent 0 8px,#e9e1cc 8px 20px,transparent 20px 30px);opacity:.6}
@@ -138,6 +141,7 @@ body.lock{overflow:hidden}
 </style>
 </head>
 <body class="lock">
+<div class="bgfix" aria-hidden="true"></div>
 <div id="intro" role="presentation">
   <div class="reel2"><div class="track" id="track"></div></div>
   <div class="ititle" id="ititle"><p>We are getting married</p><h2>Jaehyun & Jinju</h2><p class="d">2027. 04. 04 SUN 1:10 PM</p></div>
@@ -167,7 +171,7 @@ body.lock{overflow:hidden}
 
 <section class="greet">
   <p class="eyebrow">Invitation</p>
-  <p class="poem">한 번의 봄과 여름,<br>가을과 겨울을 지나<br>서로의 가장 좋은 계절이 되었습니다.<br><br>이제 남은 모든 계절을<br>함께 걸어가려 합니다.<br>그 시작에 함께해 주세요.</p>
+  <p class="poem">봄과 여름, 그리고 가을과 겨울을 지나<br>서로에게 가장 좋은 계절이 되었습니다.<br><br>이제 다가올 모든 계절을<br>나란히 걸어가려 합니다.<br>그 첫걸음에 함께해 주세요.</p>
   <div class="family">
     <div><span>서정혁 · 양향연</span><small>의 아들</small><b>서재현</b></div>
     <div><span>박봉석 · 기수정</span><small>의 딸</small><b>박진주</b></div>
@@ -208,18 +212,18 @@ body.lock{overflow:hidden}
   </ul>
 </section>
 
+<section id="secAccount">
+  <p class="eyebrow">With heart</p>
+  <h2>마음 전하실 곳</h2>
+  <p class="sub">참석이 어려우신 분들을 위해<br>계좌번호를 함께 남깁니다</p>
+  <div id="accounts"></div>
+</section>
+
 <section id="secContact" hidden>
   <p class="eyebrow">Contact</p>
   <h2>연락하기</h2>
   <p class="sub">축하 인사를 전해 주세요</p>
   <div class="side" id="contacts"></div>
-</section>
-
-<section id="secAccount" hidden>
-  <p class="eyebrow">With heart</p>
-  <h2>마음 전하실 곳</h2>
-  <p class="sub">참석이 어려우신 분들을 위해 계좌를 남깁니다</p>
-  <div id="accounts"></div>
 </section>
 
 <footer>
@@ -240,13 +244,13 @@ body.lock{overflow:hidden}
     { side: '신랑측', people: [] },
     { side: '신부측', people: [] }
   ];
+  // 계좌: ['이름', '은행', '계좌번호'] — 은행·번호가 비어 있으면 "준비 중"으로 보입니다
   const accounts = [
-    { side: '신랑측에게', list: [] },
-    { side: '신부측에게', list: [] }
+    { side: '신랑측에게', list: [['신랑 서재현', '', ''], ['아버지 서정혁', '', ''], ['어머니 양향연', '', '']] },
+    { side: '신부측에게', list: [['신부 박진주', '', ''], ['아버지 박봉석', '', ''], ['어머니 기수정', '', '']] }
   ];
   const $ = id => document.getElementById(id);
   $('secContact').hidden = !contacts.some(c => c.people.length);
-  $('secAccount').hidden = !accounts.some(a => a.list.length);
 
   let tt;
   const say = t => { const e = $('toast'); e.textContent = t; e.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => e.classList.remove('on'), 1800); };
@@ -286,7 +290,9 @@ body.lock{overflow:hidden}
   $('copyAddr').onclick = () => copy(addr, '주소를 복사했어요');
 
   $('contacts').innerHTML = contacts.map(c => `<div><h3>${c.side}</h3>${c.people.map(([r, n, p]) => `<div class="person"><b>${r} ${n}</b><a href="tel:${p.replace(/-/g, '')}">${p}</a></div>`).join('')}</div>`).join('');
-  $('accounts').innerHTML = accounts.map(g => `<details><summary>${g.side}</summary>${g.list.map(([who, bank, num]) => `<div class="acc"><div><b>${who}</b>${bank} ${num}</div><button data-n="${bank} ${num}">복사</button></div>`).join('')}</details>`).join('');
+  $('accounts').innerHTML = accounts.map(g => `<details><summary>${g.side}</summary>${g.list.map(([who, bank, num]) => num
+    ? `<div class="acc"><div><b>${who}</b>${bank} ${num}</div><button data-n="${bank} ${num}">복사</button></div>`
+    : `<div class="acc"><div><b>${who}</b><span style="color:var(--soft)">계좌 정보 준비 중</span></div></div>`).join('')}</details>`).join('');
   $('accounts').addEventListener('click', e => { const b = e.target.closest('button[data-n]'); if (b) copy(b.dataset.n, '계좌번호를 복사했어요'); });
 }
 </script>
