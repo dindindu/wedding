@@ -126,14 +126,14 @@ footer p{margin:0 0 20px;font-family:"Gowun Batang",serif}
 <header class="cover">
   <div class="strip">
     <img src="photos/p21.jpg" alt="초원을 함께 걸어가는 신랑 신부">
-    <div class="bar"><span>Jinju & Jaehyun</span><span>2027.04.04</span></div>
+    <div class="bar"><span>Jaehyun & Jinju</span><span>2027.04.04</span></div>
     <img src="photos/p05.jpg" alt="벚꽃길에서 손잡은 신랑 신부">
     <div class="bar"><span>Our wedding day</span><span>Sun 1:10 PM</span></div>
     <img src="photos/p13.jpg" alt="은행잎 위에 앉아 하트를 만든 신랑 신부">
   </div>
   <div class="title">
     <p class="en">We are getting married</p>
-    <h1>진주<i>&</i>재현</h1>
+    <h1>재현<i>&</i>진주</h1>
     <p>2027년 4월 4일 일요일 오후 1시 10분<br>웨딩메르디앙 6층 씨밀레홀</p>
   </div>
 </header>
@@ -253,7 +253,7 @@ footer p{margin:0 0 20px;font-family:"Gowun Batang",serif}
 
   const t = new Date(), today = new Date(t.getFullYear(), t.getMonth(), t.getDate());
   const diff = Math.round((new Date(W.y, W.m - 1, W.d) - today) / 864e5);
-  $('dday').innerHTML = diff > 0 ? `진주 ♥ 재현의 결혼식이 <b>${diff}일</b> 남았습니다` : diff === 0 ? '<b>오늘</b> 결혼합니다' : `결혼한 지 <b>${-diff}일</b>째입니다`;
+  $('dday').innerHTML = diff > 0 ? `재현 ♥ 진주의 결혼식이 <b>${diff}일</b> 남았습니다` : diff === 0 ? '<b>오늘</b> 결혼합니다' : `결혼한 지 <b>${-diff}일</b>째입니다`;
 
   // gallery
   const gal = $('gal'), N = photos.length;
