@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>모바일 청첩장</title>
+<meta name="claude:search" content="필름 사진 감성의 모바일 청첩장 페이지입니다. 검은 필름 스트립에 웨딩 사진이 이어지는 표지, 인사말, 예식 달력과 디데이, 넘겨 보는 필름 갤러리, 오시는 길, 연락처, 마음 전하실 곳 계좌를 담았습니다. 모바일 웨딩 초대장, 필름 청첩장이라고도 합니다.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,500;1,500&family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#14110e;--film:#0b0907;--ink:#f1e8da;--soft:#b3a692;--gold:#d9b77a;--line:#2d2620;--card:#1c1814;--rose:#e58f7c}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Gowun Dodum","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.09;z-index:5;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+main{max-width:480px;margin:0 auto}
+img{display:block;max-width:100%}
+.en{font-family:"Bodoni Moda","Didot",serif;font-weight:500}
+h2{font:700 25px/1.2 "Gowun Batang",serif;margin:0 0 4px;text-align:center}
+.eyebrow{font-family:"Bodoni Moda",serif;font-style:italic;color:var(--gold);text-align:center;margin:0 0 6px;font-size:17px}
+.sub{color:var(--soft);text-align:center;margin:0 0 26px;font-size:15px}
+section{padding:60px 22px;text-align:center;border-top:1px solid var(--line)}
+button,.btn{font:inherit;font-size:15px;min-height:44px;padding:0 18px;border-radius:22px;border:1px solid #4a3f33;background:transparent;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+button:focus-visible,.btn:focus-visible,summary:focus-visible,.frame:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.primary{background:var(--gold);color:#1a140c;border-color:var(--gold)}
+
+/* film strip cover */
+.cover{background:var(--film);padding:26px 0 30px}
+.strip{position:relative;margin:0 auto;width:calc(100% - 28px);background:var(--film);padding:0 22px;border-radius:6px}
+.strip::before,.strip::after{content:"";position:absolute;top:0;bottom:0;width:12px;background:repeating-linear-gradient(to bottom,transparent 0 8px,#d9cbb4 8px 20px,transparent 20px 30px);opacity:.55;border-radius:2px;-webkit-mask:linear-gradient(#000,#000)}
+.strip::before{left:5px}.strip::after{right:5px}
+.strip img{width:100%;aspect-ratio:5/6;object-fit:cover;filter:sepia(.12) saturate(1.05) contrast(1.03)}
+.bar{display:flex;justify-content:space-between;align-items:center;height:34px;color:var(--gold);font-size:14px;white-space:nowrap;overflow:hidden;gap:12px}
+.bar span{font-family:"Bodoni Moda",serif}
+.bar span::after{content:" ▸";font-size:11px}
+.title{text-align:center;padding:34px 22px 6px}
+.title .en{font-size:15px;color:var(--gold);letter-spacing:.04em;margin:0 0 10px}
+.title h1{font:700 clamp(32px,9.5vw,42px)/1.08 "Gowun Batang",serif;margin:0 0 14px}
+.title h1 i{font:italic 500 .7em "Bodoni Moda",serif;color:var(--gold);margin:0 10px}
+.title p{margin:0;color:var(--soft)}
+
+/* greeting */
+.greet p.poem{font-family:"Gowun Batang",serif;font-size:17px;line-height:2.05;margin:0 0 30px}
+.family{display:grid;gap:8px}
+.family span{color:var(--soft)}
+.family b{font:700 19px "Gowun Batang",serif;margin-left:6px}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:34px}
+.duo img{width:100%;aspect-ratio:5/7;object-fit:cover;border:8px solid #f3ece0;border-bottom-width:34px;box-shadow:0 10px 24px #0008}
+.duo figure{margin:0;position:relative}
+.duo figcaption{position:absolute;left:0;right:0;bottom:6px;color:#2a221a;font:italic 15px "Bodoni Moda",serif}
+.duo figure:first-child{transform:rotate(-2.5deg)}.duo figure:last-child{transform:rotate(2deg) translateY(10px)}
+
+/* calendar */
+.cal{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:20px 14px;margin:0 auto 22px}
+.cal h3{margin:0 0 12px;font:500 22px "Bodoni Moda",serif;color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px 0;font-size:15px}
+.grid div{height:38px;display:flex;align-items:center;justify-content:center}
+.grid .h{color:var(--soft);font-size:13px;height:28px}
+.grid .sun{color:var(--rose)}
+.grid .day{background:var(--gold);color:#1a140c;border-radius:50%;width:38px;margin:0 auto;font-weight:700}
+.dday{font-size:17px;margin:0}
+.dday b{color:var(--gold);font-size:22px}
+
+/* gallery film */
+.reel{background:var(--film);padding:22px 0;margin:0 -22px;position:relative}
+.reel::before,.reel::after{content:"";position:absolute;left:0;right:0;height:10px;background:repeating-linear-gradient(to right,transparent 0 8px,#d9cbb4 8px 20px,transparent 20px 30px);opacity:.5}
+.reel::before{top:6px}.reel::after{bottom:6px}
+.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;padding:0 22px;scrollbar-width:none;scroll-padding:0 22px}
+.gal::-webkit-scrollbar{display:none}
+.frame{flex:0 0 78%;scroll-snap-align:center;margin:0;padding:0;border:0;background:none;cursor:zoom-in;position:relative}
+.frame img{width:100%;aspect-ratio:5/7;object-fit:cover;filter:sepia(.12) saturate(1.05)}
+.frame span{position:absolute;left:8px;bottom:6px;font:12px "Bodoni Moda",serif;color:var(--gold)}
+.galnav{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:16px;color:var(--soft)}
+.thumbs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-top:20px}
+.thumbs button{padding:0;border:0;border-radius:0;min-height:0;aspect-ratio:5/7;overflow:hidden;opacity:.6}
+.thumbs button.on{opacity:1;outline:2px solid var(--gold);outline-offset:-2px}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.lb{position:fixed;inset:0;background:#000e;z-index:10;display:none;align-items:center;justify-content:center;padding:16px}
+.lb.on{display:flex}
+.lb img{max-height:86vh;width:auto;border:6px solid #f3ece0}
+.lb button{position:absolute;color:#fff;border-color:#fff6;background:#0008}
+.lb .x{top:14px;right:14px}.lb .l{left:10px;top:50%}.lb .r{right:10px;top:50%}
+
+/* location */
+.addr{font:700 18px "Gowun Batang",serif;margin:0 0 4px}
+.maps{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:18px 0 26px}
+.how{text-align:left;display:grid;gap:10px}
+.how div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.how b{display:block;color:var(--gold);margin-bottom:2px}
+.how p{margin:0;font-size:15px}
+
+/* contacts, accounts */
+.side{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;text-align:left}
+.side h3{margin:0 0 8px;font:700 17px "Gowun Batang",serif;text-align:center}
+.person{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:8px;font-size:14px}
+.person b{display:block;font-size:15px}
+.person a{color:var(--gold);text-decoration:none}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:10px;text-align:left}
+summary{min-height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;cursor:pointer;font:700 17px "Gowun Batang",serif;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";width:9px;height:9px;border:solid var(--soft);border-width:0 2px 2px 0;transform:rotate(45deg)}
+details[open] summary::after{transform:rotate(-135deg)}
+.acc{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 18px;border-top:1px solid var(--line);font-size:14px}
+.acc b{display:block;font-size:15px}
+.acc button{min-height:40px;padding:0 14px;font-size:14px;flex:none}
+
+footer{position:relative;text-align:center;padding:0 0 48px}
+footer img{width:100%;aspect-ratio:5/6;object-fit:cover;filter:sepia(.15);-webkit-mask:linear-gradient(#000 60%,transparent);mask:linear-gradient(#000 60%,transparent)}
+footer .en{font-size:30px;font-style:italic;color:var(--gold);margin:-40px 0 6px;position:relative}
+footer p{margin:0 0 20px;font-family:"Gowun Batang",serif}
+.note{font-size:13px;color:var(--soft);margin:18px 22px 0}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:20px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:11}
+.toast.on{opacity:1}
+</style>
+</head>
+<body>
+<main>
+
+<header class="cover">
+  <div class="strip">
+    <img src="photos/p21.jpg" alt="초원을 함께 걸어가는 신랑 신부">
+    <div class="bar"><span>Minjun & Seoyeon</span><span>2027.04.17</span></div>
+    <img src="photos/p05.jpg" alt="벚꽃길에서 손잡은 신랑 신부">
+    <div class="bar"><span>Our wedding day</span><span>Sat 1 PM</span></div>
+    <img src="photos/p13.jpg" alt="은행잎 위에 앉아 하트를 만든 신랑 신부">
+  </div>
+  <div class="title">
+    <p class="en">We are getting married</p>
+    <h1>김민준<i>&</i>이서연</h1>
+    <p>2027년 4월 17일 토요일 오후 1시<br>라온웨딩홀 3층 그랜드볼룸</p>
+  </div>
+</header>
+
+<section class="greet">
+  <p class="eyebrow">Invitation</p>
+  <h2>초대합니다</h2>
+  <p class="sub">봄, 여름, 가을을 함께 지나</p>
+  <p class="poem">벚꽃 아래에서, 초록 들판에서,<br>노란 은행잎 사이에서<br>함께 걸어온 두 사람이<br>이제 같은 길을 걸으려 합니다.<br>오셔서 따뜻하게 축복해 주세요.</p>
+  <div class="family">
+    <div><span>김정호 · 박미경 의 아들</span><b>민준</b></div>
+    <div><span>이상훈 · 최윤희 의 딸</span><b>서연</b></div>
+  </div>
+  <div class="duo">
+    <figure><img src="photos/p27.jpg" alt="초원에서 손으로 하트를 만든 두 사람" loading="lazy"><figcaption>Groom</figcaption></figure>
+    <figure><img src="photos/p34.jpg" alt="벚꽃 아래 바위에 앉은 두 사람" loading="lazy"><figcaption>Bride</figcaption></figure>
+  </div>
+</section>
+
+<section>
+  <p class="eyebrow">Wedding day</p>
+  <h2>예식 일시</h2>
+  <p class="sub">2027년 4월 17일 토요일 오후 1시</p>
+  <div class="cal"><h3>April</h3><div class="grid" id="grid"></div></div>
+  <p class="dday" id="dday"></p>
+</section>
+
+<section>
+  <p class="eyebrow">Gallery</p>
+  <h2>우리의 계절</h2>
+  <p class="sub">옆으로 넘기거나 눌러서 크게 보세요</p>
+  <div class="reel"><div class="gal" id="gal" tabindex="0" aria-label="사진 갤러리"></div></div>
+  <div class="galnav"><button id="prev" aria-label="이전 사진">이전</button><span id="count"></span><button id="next" aria-label="다음 사진">다음</button></div>
+  <div class="thumbs" id="thumbs"></div>
+</section>
+
+<section>
+  <p class="eyebrow">Location</p>
+  <h2>오시는 길</h2>
+  <p class="sub">라온웨딩홀 3층 그랜드볼룸</p>
+  <p class="addr" id="addr">서울 강남구 테헤란로 123</p>
+  <div class="maps">
+    <a class="btn" id="naver" href="#">네이버 지도</a>
+    <a class="btn" id="kakao" href="#">카카오맵</a>
+    <button id="copyAddr">주소 복사</button>
+  </div>
+  <div class="how">
+    <div><b>지하철</b><p>2호선 역삼역 3번 출구에서 걸어서 5분</p></div>
+    <div><b>버스</b><p>역삼역 정류장 하차 · 간선 146, 341, 360</p></div>
+    <div><b>주차</b><p>건물 지하 주차장 2시간 무료 · 안내 데스크에서 주차권을 받아 주세요</p></div>
+  </div>
+</section>
+
+<section>
+  <p class="eyebrow">Contact</p>
+  <h2>연락하기</h2>
+  <p class="sub">축하 인사를 전해 주세요</p>
+  <div class="side" id="contacts"></div>
+</section>
+
+<section>
+  <p class="eyebrow">With heart</p>
+  <h2>마음 전하실 곳</h2>
+  <p class="sub">참석이 어려우신 분들을 위해 계좌를 남깁니다</p>
+  <div id="accounts"></div>
+</section>
+
+<footer>
+  <img src="photos/p33.jpg" alt="초원에서 서로 기댄 신랑 신부" loading="lazy">
+  <p class="en">Thank you</p>
+  <p>함께해 주셔서 감사합니다</p>
+  <button class="primary" id="copyLink">청첩장 링크 복사</button>
+  <p class="note">이름, 날짜, 장소, 연락처, 계좌는 아직 예시입니다.</p>
+</footer>
+</main>
+
+<div class="lb" id="lb" role="dialog" aria-label="사진 크게 보기">
+  <img id="lbImg" alt="">
+  <button class="x" id="lbX" aria-label="닫기">닫기</button>
+  <button class="l" id="lbL" aria-label="이전 사진">‹</button>
+  <button class="r" id="lbR" aria-label="다음 사진">›</button>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+  const W = { y: 2027, m: 4, d: 17 };
+  const addr = '서울 강남구 테헤란로 123';
+  const photos = ['p01','p04','p05','p07','p09','p11','p13','p15','p17','p19','p20','p21','p22','p26','p27','p32','p33','p34','p36'];
+  const contacts = [
+    { side: '신랑측', people: [['신랑', '김민준', '010-5550-1234'], ['아버지', '김정호', '010-5550-2345'], ['어머니', '박미경', '010-5550-3456']] },
+    { side: '신부측', people: [['신부', '이서연', '010-5550-4567'], ['아버지', '이상훈', '010-5550-5678'], ['어머니', '최윤희', '010-5550-6789']] }
+  ];
+  const accounts = [
+    { side: '신랑측에게', list: [['신랑 김민준', '국민은행', '555-21-0123-456'], ['아버지 김정호', '신한은행', '555-123-456789'], ['어머니 박미경', '우리은행', '1002-555-123456']] },
+    { side: '신부측에게', list: [['신부 이서연', '카카오뱅크', '3333-55-1234567'], ['아버지 이상훈', '하나은행', '555-910123-45607'], ['어머니 최윤희', '농협은행', '355-5555-1234-56']] }
+  ];
+
+  const $ = id => document.getElementById(id);
+  const src = p => `photos/${p}.jpg`;
+  let tt;
+  const say = t => { const e = $('toast'); e.textContent = t; e.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => e.classList.remove('on'), 1800); };
+  const copy = async (text, msg) => { try { await navigator.clipboard.writeText(text); say(msg); } catch { say('복사하지 못했어요. 길게 눌러 복사해 주세요'); } };
+
+  // calendar
+  const first = new Date(W.y, W.m - 1, 1).getDay();
+  const days = new Date(W.y, W.m, 0).getDate();
+  $('grid').innerHTML = ['일','월','화','수','목','금','토'].map((d, i) => `<div class="h${i ? '' : ' sun'}">${d}</div>`).join('')
+    + '<div></div>'.repeat(first)
+    + Array.from({ length: days }, (_, i) => `<div class="${i + 1 === W.d ? 'day' : (first + i) % 7 === 0 ? 'sun' : ''}">${i + 1}</div>`).join('');
+
+  const t = new Date(), today = new Date(t.getFullYear(), t.getMonth(), t.getDate());
+  const diff = Math.round((new Date(W.y, W.m - 1, W.d) - today) / 864e5);
+  $('dday').innerHTML = diff > 0 ? `민준 ♥ 서연의 결혼식이 <b>${diff}일</b> 남았습니다` : diff === 0 ? '<b>오늘</b> 결혼합니다' : `결혼한 지 <b>${-diff}일</b>째입니다`;
+
+  // gallery
+  const gal = $('gal'), N = photos.length;
+  gal.innerHTML = photos.map((p, i) => `<button class="frame" data-i="${i}" aria-label="사진 ${i + 1} 크게 보기"><img src="${src(p)}" alt="웨딩 사진 ${i + 1}" loading="lazy"><span>${String(i + 1).padStart(2, '0')}A</span></button>`).join('');
+  $('thumbs').innerHTML = photos.map((p, i) => `<button data-i="${i}" aria-label="사진 ${i + 1}로 이동"><img src="${src(p)}" alt="" loading="lazy"></button>`).join('');
+  const frames = [...gal.children], thumbs = [...$('thumbs').children];
+  const idx = () => { const c = gal.scrollLeft + gal.clientWidth / 2; let b = 0, d = 1e9; frames.forEach((f, i) => { const m = Math.abs(f.offsetLeft - gal.offsetLeft + f.offsetWidth / 2 - c); if (m < d) { d = m; b = i; } }); return b; };
+  const go = i => { const f = frames[Math.max(0, Math.min(N - 1, i))]; gal.scrollTo({ left: f.offsetLeft - gal.offsetLeft - (gal.clientWidth - f.offsetWidth) / 2, behavior: 'smooth' }); };
+  const mark = () => { const i = idx(); $('count').textContent = `${i + 1} / ${N}`; thumbs.forEach((b, j) => b.classList.toggle('on', j === i)); };
+  $('prev').onclick = () => go(idx() - 1);
+  $('next').onclick = () => go(idx() + 1);
+  gal.addEventListener('scroll', mark, { passive: true });
+  gal.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') { e.preventDefault(); go(idx() - 1); } if (e.key === 'ArrowRight') { e.preventDefault(); go(idx() + 1); } });
+  $('thumbs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) go(+b.dataset.i); });
+  mark();
+
+  // lightbox
+  let cur = 0;
+  const show = i => { cur = (i + N) % N; $('lbImg').src = src(photos[cur]); $('lbImg').alt = `웨딩 사진 ${cur + 1}`; };
+  const open = i => { show(i); $('lb').classList.add('on'); $('lbX').focus(); };
+  const close = () => { $('lb').classList.remove('on'); go(cur); };
+  gal.addEventListener('click', e => { const f = e.target.closest('.frame'); if (f) open(+f.dataset.i); });
+  $('lbX').onclick = close;
+  $('lbL').onclick = () => show(cur - 1);
+  $('lbR').onclick = () => show(cur + 1);
+  $('lb').addEventListener('click', e => { if (e.target.id === 'lb') close(); });
+  addEventListener('keydown', e => { if (!$('lb').classList.contains('on')) return; if (e.key === 'Escape') close(); if (e.key === 'ArrowLeft') show(cur - 1); if (e.key === 'ArrowRight') show(cur + 1); });
+  let sx = 0;
+  $('lb').addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, { passive: true });
+  $('lb').addEventListener('touchend', e => { const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1)); });
+
+  // location
+  const q = encodeURIComponent(addr);
+  $('naver').href = 'https://map.naver.com/p/search/' + q;
+  $('kakao').href = 'https://map.kakao.com/link/search/' + q;
+  $('copyAddr').onclick = () => copy(addr, '주소를 복사했어요');
+
+  $('contacts').innerHTML = contacts.map(c => `<div><h3>${c.side}</h3>${c.people.map(([r, n, p]) => `<div class="person"><b>${r} ${n}</b><a href="tel:${p.replace(/-/g, '')}">${p}</a></div>`).join('')}</div>`).join('');
+  $('accounts').innerHTML = accounts.map(g => `<details><summary>${g.side}</summary>${g.list.map(([who, bank, num]) => `<div class="acc"><div><b>${who}</b>${bank} ${num}</div><button data-n="${bank} ${num}">복사</button></div>`).join('')}</details>`).join('');
+  $('accounts').addEventListener('click', e => { const b = e.target.closest('button[data-n]'); if (b) copy(b.dataset.n, '계좌번호를 복사했어요'); });
+  $('copyLink').onclick = () => copy(location.href.split('#')[0], '링크를 복사했어요');
+}
+</script>
+</body>
+</html>
