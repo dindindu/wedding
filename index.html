@@ -78,7 +78,12 @@ button:focus-visible,.btn:focus-visible,summary:focus-visible{outline:2px solid 
 .reel::before{top:6px}.reel::after{bottom:6px}
 .gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
 .gal::-webkit-scrollbar{display:none}
-.frame{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;margin:0;position:relative}
+.frame{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;margin:0;position:relative;cursor:pointer}
+.lb{position:fixed;inset:0;z-index:10;background:#0b140ef2;display:flex;align-items:center;justify-content:center;padding:16px;opacity:0;pointer-events:none;transition:opacity .25s;touch-action:none}
+.lb.on{opacity:1;pointer-events:auto}
+.lb img{max-width:100%;max-height:88vh;width:auto;height:auto;border:6px solid #f3ece0;transform:scale(.94);transition:transform .25s;pointer-events:none}
+.lb.on img{transform:none}
+.lb p{position:absolute;left:0;right:0;bottom:max(18px,env(safe-area-inset-bottom,0px));margin:0;text-align:center;font:italic 16px var(--en);color:var(--soft)}
 .frame img{width:100%;aspect-ratio:5/7;object-fit:cover;pointer-events:none}
 .frame span{position:absolute;left:12px;bottom:8px;font:italic 14px var(--en);color:var(--gold)}
 .galnav{display:flex;justify-content:center;align-items:center;gap:18px;margin-top:18px;color:var(--soft);font:italic 17px var(--en)}
@@ -231,6 +236,7 @@ body.lock{overflow:hidden}
   <p>Thank you</p>
 </footer>
 </main>
+<div class="lb" id="lb" role="dialog" aria-label="사진 크게 보기"><img id="lbImg" alt="" draggable="false"><p id="lbCount"></p></div>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -282,6 +288,22 @@ body.lock{overflow:hidden}
   gal.addEventListener('scroll', mark, { passive: true });
   gal.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') { e.preventDefault(); go(idx() - 1); } if (e.key === 'ArrowRight') { e.preventDefault(); go(idx() + 1); } });
   mark();
+
+  // 눌러서 크게 보기 (화면 크기까지만, 그 이상 확대는 없음)
+  const lb = $('lb'), lbImg = $('lbImg');
+  let cur = 0, sx = 0, sy = 0;
+  const show = i => { cur = (i + N) % N; lbImg.src = `photos/${photos[cur]}.jpg`; lbImg.alt = `웨딩 사진 ${cur + 1}`; $('lbCount').textContent = `${cur + 1} / ${N}`; };
+  const close = () => { lb.classList.remove('on'); document.body.classList.remove('lock'); go(cur); };
+  gal.addEventListener('click', e => { const f = e.target.closest('.frame'); if (!f) return; show([...gal.children].indexOf(f)); lb.classList.add('on'); document.body.classList.add('lock'); });
+  lb.addEventListener('touchstart', e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+  lb.addEventListener('touchmove', e => e.preventDefault(), { passive: false });
+  lb.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) show(cur + (dx < 0 ? 1 : -1)); else close();
+    e.preventDefault();
+  }, { passive: false });
+  lb.addEventListener('click', close);
+  addEventListener('keydown', e => { if (!lb.classList.contains('on')) return; if (e.key === 'Escape') close(); if (e.key === 'ArrowLeft') show(cur - 1); if (e.key === 'ArrowRight') show(cur + 1); });
 
   // location
   const q = encodeURIComponent(addr);
