@@ -116,9 +116,6 @@ details[open] summary::after{transform:rotate(-135deg)}
 .acc b{display:block;font-size:15px;font-weight:600}
 .acc button{min-height:40px;padding:0 14px;font-size:13px;flex:none}
 
-.share{padding:8px 24px 48px;text-align:center;border:0}
-.kakao{background:var(--gold);color:#1a140c;border-color:var(--gold);font-weight:600;padding:0 24px;gap:8px}
-.kakao svg{width:18px;height:18px}
 footer{position:relative;text-align:center;padding:0 0 56px}
 footer img{width:100%;aspect-ratio:5/6;object-fit:cover;-webkit-mask:linear-gradient(#000 60%,transparent);mask:linear-gradient(#000 60%,transparent)}
 footer p{font:italic 400 36px var(--en);color:var(--gold);margin:-44px 0 0;position:relative}
@@ -227,9 +224,6 @@ body.lock{overflow:hidden}
   <div id="accounts"></div>
 </section>
 
-<section class="share">
-  <button class="kakao" id="kakaoShare"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>청첩장 공유하기</button>
-</section>
 
 <section id="secContact" hidden>
   <p class="eyebrow">Contact</p>
@@ -324,30 +318,6 @@ body.lock{overflow:hidden}
     : `<div class="acc"><div><b>${who}</b><span style="color:var(--soft)">계좌 정보 준비 중</span></div></div>`).join('')}</details>`).join('');
   $('accounts').addEventListener('click', e => { const b = e.target.closest('button[data-n]'); if (b) copy(b.dataset.n, '계좌번호를 복사했어요'); });
 
-  // 카카오톡 공유: KAKAO_KEY에 카카오 개발자 JavaScript 키를 넣으면 카카오 공유 카드로 보내집니다.
-  // 키가 없으면 휴대폰 공유창(카카오톡 선택 가능), 그것도 안 되면 링크 복사로 동작합니다.
-  const KAKAO_KEY = '';
-  const URL_ = 'https://dindindu.github.io/wedding/';
-  const TITLE = '서재현 ♥ 박진주 결혼합니다';
-  const DESC = '2027년 4월 4일 일요일 오후 1시 10분\n웨딩메르디앙 6층 씨밀레홀';
-  if (KAKAO_KEY) {
-    const k = document.createElement('script');
-    k.src = 'https://t1.kakaocdn.net/kakao_js_sdk/2.7.2/kakao.min.js';
-    k.onload = () => { try { if (!Kakao.isInitialized()) Kakao.init(KAKAO_KEY); } catch {} };
-    document.head.appendChild(k);
-  }
-  $('kakaoShare').onclick = async () => {
-    if (window.Kakao && Kakao.isInitialized && Kakao.isInitialized()) {
-      Kakao.Share.sendDefault({
-        objectType: 'feed',
-        content: { title: TITLE, description: DESC, imageUrl: URL_ + 'photos/p36.jpg', link: { mobileWebUrl: URL_, webUrl: URL_ } },
-        buttons: [{ title: '청첩장 보기', link: { mobileWebUrl: URL_, webUrl: URL_ } }]
-      });
-      return;
-    }
-    if (navigator.share) { try { await navigator.share({ title: TITLE, text: DESC.replace('\n', ' · '), url: URL_ }); } catch {} return; }
-    copy(URL_, '청첩장 링크를 복사했어요. 카카오톡에 붙여 넣어 주세요');
-  };
 }
 </script>
 <script>
